@@ -1,0 +1,727 @@
+/* =============================================================
+   components.css
+   Componentes reutilizables: cards, inputs, botones, tablas,
+   modales, toggles, sliders, barras de margen
+============================================================= */
+
+/* -----------------------------------------------------------
+   TITULOS DE SECCION
+----------------------------------------------------------- */
+.section-title {
+  font-family:     var(--font-display);
+  font-size:       16px;
+  letter-spacing:  2px;
+  border-bottom:   2px solid var(--ink);
+  padding-bottom:  6px;
+  margin-bottom:   14px;
+  display:         flex;
+  align-items:     baseline;
+  justify-content: space-between;
+}
+
+.section-sub {
+  font-family:    var(--font-mono);
+  font-size:      8px;
+  font-weight:    300;
+  letter-spacing: 1px;
+  color:          var(--muted);
+  text-transform: uppercase;
+}
+
+/* -----------------------------------------------------------
+   TARJETA
+----------------------------------------------------------- */
+.card {
+  background:    var(--surface);
+  border:        1px solid var(--border);
+  padding:       16px;
+  margin-bottom: 12px;
+}
+
+/* -----------------------------------------------------------
+   GRILLA 2 COLUMNAS
+----------------------------------------------------------- */
+.grid-2 {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   10px;
+}
+
+/* -----------------------------------------------------------
+   CAMPO DE FORMULARIO
+----------------------------------------------------------- */
+.field-group {
+  display:       flex;
+  flex-direction: column;
+  gap:           4px;
+  margin-bottom: 10px;
+}
+
+.field-label {
+  font-size:      8px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color:          var(--muted);
+}
+
+.req { color: var(--accent); }
+
+.field-input,
+.field-select {
+  width:         100%;
+  background:    var(--bg);
+  border:        1px solid var(--border);
+  border-bottom: 2px solid var(--ink);
+  padding:       9px 10px;
+  font-family:   var(--font-mono);
+  font-size:     13px;
+  color:         var(--ink);
+  transition:    border-bottom-color var(--t-fast);
+}
+
+.field-input:focus,
+.field-select:focus { border-bottom-color: var(--accent); }
+
+textarea.nota-input {
+  width:         100%;
+  background:    var(--bg);
+  border:        1px solid var(--border);
+  border-bottom: 2px solid var(--ink);
+  padding:       8px 10px;
+  font-family:   var(--font-mono);
+  font-size:     12px;
+  color:         var(--ink);
+  resize:        vertical;
+  min-height:    60px;
+  transition:    border-bottom-color var(--t-fast);
+}
+
+textarea.nota-input:focus { border-bottom-color: var(--accent); }
+
+/* -----------------------------------------------------------
+   TABLA DE COSTOS
+----------------------------------------------------------- */
+.cost-col-headers {
+  display:               grid;
+  grid-template-columns: 1fr 80px 70px 24px;
+  gap:                   6px;
+  padding:               4px 0 6px;
+  border-bottom:         1px solid var(--ink);
+  margin-bottom:         4px;
+}
+
+.col-h {
+  font-size:      8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color:          var(--muted);
+  text-align:     right;
+}
+
+.col-h--left { text-align: left; }
+
+.cost-section-label {
+  font-size:      8px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color:          var(--accent);
+  background:     rgba(193, 68, 14, 0.07);
+  padding:        5px 10px;
+  border-left:    3px solid var(--accent);
+  margin:         10px 0 6px;
+}
+
+.cost-row {
+  display:               grid;
+  grid-template-columns: 1fr 80px 70px 24px;
+  gap:                   6px;
+  align-items:           center;
+  padding:               6px 0;
+  border-bottom:         1px dashed var(--border);
+}
+
+.cost-row:last-child { border-bottom: none; }
+
+.cost-name {
+  font-size: 11px;
+  color:     var(--ink);
+}
+
+.cost-input {
+  width:       100%;
+  background:  var(--bg);
+  border:      1px solid var(--border);
+  padding:     5px 7px;
+  font-family: var(--font-mono);
+  font-size:   11px;
+  color:       var(--ink);
+  text-align:  right;
+  transition:  border-color var(--t-fast),
+               background var(--t-fast);
+}
+
+.cost-input:focus {
+  border-color: var(--accent);
+  background:   #fff;
+}
+
+/* Variante para descripcion de partida */
+.cost-input--desc { text-align: left; font-size: 11px; }
+
+/* Variante para precio cobrado (mas grande) */
+.cost-input--price {
+  width:     130px;
+  font-size: 13px;
+}
+
+.cost-subtotal {
+  font-size:   11px;
+  font-weight: 600;
+  text-align:  right;
+  color:       var(--ink);
+}
+
+/* -----------------------------------------------------------
+   BOTONES DE FILA
+----------------------------------------------------------- */
+.del-btn {
+  background:  transparent;
+  border:      none;
+  color:       var(--border);
+  font-size:   14px;
+  cursor:      pointer;
+  padding:     2px;
+  line-height: 1;
+  transition:  color var(--t-fast);
+  /* Zona de toque ampliada en movil */
+  min-width:   24px;
+  min-height:  24px;
+  display:     flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.del-btn:active { color: var(--accent); }
+
+.add-row-btn {
+  width:          100%;
+  background:     transparent;
+  border:         1px dashed var(--border);
+  color:          var(--muted);
+  padding:        6px 10px;
+  font-family:    var(--font-mono);
+  font-size:      9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor:         pointer;
+  text-align:     left;
+  margin-top:     4px;
+  transition:     border-color var(--t-fast),
+                  color var(--t-fast);
+}
+
+.add-row-btn:active {
+  border-color: var(--accent);
+  color:        var(--accent);
+}
+
+/* -----------------------------------------------------------
+   SLIDER DE MARGEN
+----------------------------------------------------------- */
+.slider-group { margin: 10px 0; }
+
+.slider-labels {
+  display:         flex;
+  justify-content: space-between;
+  font-size:       9px;
+  color:           var(--muted);
+  text-transform:  uppercase;
+  letter-spacing:  1px;
+  margin-bottom:   6px;
+}
+
+.slider-labels span {
+  color:       var(--ink);
+  font-weight: 600;
+}
+
+input[type="range"] {
+  width:         100%;
+  accent-color:  var(--accent);
+  cursor:        pointer;
+  /* Zona de toque ampliada */
+  height:        24px;
+}
+
+/* -----------------------------------------------------------
+   CAJA DE PRECIO SUGERIDO
+----------------------------------------------------------- */
+.precio-box {
+  background:    var(--ink);
+  padding:       16px;
+  text-align:    center;
+  margin-bottom: 12px;
+}
+
+.precio-label {
+  font-size:      8px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color:          #666;
+  margin-bottom:  6px;
+}
+
+.precio-value {
+  font-family:    var(--font-display);
+  font-size:      clamp(36px, 10vw, 52px); /* Responsivo */
+  letter-spacing: 2px;
+  color:          #f2ede4;
+  line-height:    1;
+}
+
+.precio-symbol { color: var(--accent); }
+
+.precio-sub {
+  font-size:  9px;
+  color:      #666;
+  margin-top: 4px;
+}
+
+/* -----------------------------------------------------------
+   BLOQUE DE RESULTADOS
+----------------------------------------------------------- */
+.result-block {
+  background:    var(--surface);
+  border:        1px solid var(--border);
+  padding:       14px;
+  margin-bottom: 12px;
+}
+
+.result-line {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  padding:         7px 0;
+  border-bottom:   1px dashed var(--border);
+  gap:             8px;
+}
+
+.result-line:last-child { border-bottom: none; }
+
+.result-label {
+  font-size:      9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color:          var(--muted);
+  flex-shrink:    0;
+}
+
+.result-value {
+  font-size:   14px;
+  font-weight: 600;
+}
+
+.result-value--muted {
+  font-size: 12px;
+  color:     var(--muted);
+}
+
+/* -----------------------------------------------------------
+   DESGLOSE DE COSTOS
+----------------------------------------------------------- */
+.desglose-row {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+  padding:     5px 0;
+  font-size:   11px;
+}
+
+.d-color {
+  width:      8px;
+  height:     8px;
+  flex-shrink: 0;
+}
+
+.d-name  { flex: 1; color: var(--muted); }
+.d-pct   { width: 36px; text-align: right; font-weight: 600; }
+.d-amt   { width: 72px; text-align: right; }
+
+.mini-bar {
+  height:   3px;
+  background: var(--border);
+  margin:   2px 0 5px;
+  overflow: hidden;
+}
+
+.mini-fill {
+  height:     100%;
+  transition: width 0.5s ease;
+}
+
+/* -----------------------------------------------------------
+   BARRA DE MARGEN REAL
+----------------------------------------------------------- */
+.margen-bar-label-text {
+  font-size:      8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color:          var(--muted);
+  margin-bottom:  4px;
+}
+
+.margen-bar-wrap {
+  background: var(--surface2);
+  border:     1px solid var(--border);
+  height:     20px;
+  margin:     10px 0;
+  position:   relative;
+  overflow:   hidden;
+}
+
+.margen-bar {
+  height:     100%;
+  background: var(--green);
+  transition: width 0.5s ease;
+}
+
+.margen-bar.w { background: var(--yellow); }
+.margen-bar.d { background: var(--red); }
+
+.margen-label {
+  position:  absolute;
+  right:     8px;
+  top:       50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: 600;
+  color:     var(--ink);
+}
+
+/* -----------------------------------------------------------
+   VEREDICTO
+----------------------------------------------------------- */
+.veredicto {
+  padding:       20px 16px;
+  text-align:    center;
+  border:        3px solid var(--ink);
+  margin-bottom: 12px;
+  transition:    background var(--t-mid),
+                 border-color var(--t-mid);
+}
+
+.veredicto.rentable { background: var(--green); border-color: var(--green); color: #fff; }
+.veredicto.warning  { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.veredicto.perdida  { background: var(--red); border-color: var(--red); color: #fff; }
+
+.v-title {
+  font-family:    var(--font-display);
+  font-size:      clamp(22px, 6vw, 28px);
+  letter-spacing: 3px;
+  line-height:    1;
+}
+
+.v-sub {
+  font-size:  10px;
+  margin-top: 5px;
+  opacity:    0.85;
+}
+
+/* -----------------------------------------------------------
+   BOTONES DE ACCION
+----------------------------------------------------------- */
+.btn-row {
+  display:    flex;
+  gap:        8px;
+  margin-top: 12px;
+}
+
+.btn-primary {
+  flex:           1;
+  background:     var(--ink);
+  color:          #f2ede4;
+  border:         none;
+  padding:        13px 16px;
+  font-family:    var(--font-display);
+  font-size:      15px;
+  letter-spacing: 2px;
+  cursor:         pointer;
+  transition:     background var(--t-fast);
+  /* Zona de toque minima recomendada: 44px */
+  min-height:     44px;
+}
+
+.btn-primary:active      { background: var(--accent); }
+.btn-primary--danger      { background: var(--accent); }
+.btn-primary--danger:active { background: #a03008; }
+
+.btn-secondary {
+  background:     transparent;
+  color:          var(--ink);
+  border:         2px solid var(--ink);
+  padding:        11px 14px;
+  font-family:    var(--font-display);
+  font-size:      14px;
+  letter-spacing: 2px;
+  cursor:         pointer;
+  transition:     background var(--t-fast),
+                  color var(--t-fast);
+  min-height:     44px;
+}
+
+.btn-secondary:active {
+  background: var(--ink);
+  color:      #f2ede4;
+}
+
+.btn-secondary--full { flex: 1; }
+
+.btn-danger {
+  background:     rgba(193, 68, 14, 0.1);
+  color:          var(--accent);
+  border:         1px solid rgba(193, 68, 14, 0.3);
+  padding:        8px 14px;
+  font-family:    var(--font-display);
+  font-size:      12px;
+  letter-spacing: 1.5px;
+  cursor:         pointer;
+  transition:     background var(--t-fast);
+  min-height:     36px;
+}
+
+.btn-danger:active {
+  background: var(--accent);
+  color:      #fff;
+}
+
+/* -----------------------------------------------------------
+   TOGGLE SWITCH
+----------------------------------------------------------- */
+.toggle-row {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         8px 0;
+  font-size:       10px;
+  color:           var(--muted);
+  text-transform:  uppercase;
+  letter-spacing:  1px;
+  border-bottom:   1px dashed var(--border);
+}
+
+.toggle-row:last-child { border-bottom: none; }
+
+.toggle-sw {
+  position:   relative;
+  width:      36px;
+  height:     20px;
+  flex-shrink: 0;
+}
+
+.toggle-sw input {
+  opacity: 0;
+  width:   0;
+  height:  0;
+  position: absolute;
+}
+
+.toggle-track {
+  position:   absolute;
+  inset:      0;
+  background: var(--border);
+  cursor:     pointer;
+  transition: background var(--t-fast);
+}
+
+.toggle-track::before {
+  content:    '';
+  position:   absolute;
+  width:      14px;
+  height:     14px;
+  left:       3px;
+  top:        3px;
+  background: #fff;
+  transition: transform var(--t-fast);
+}
+
+.toggle-sw input:checked + .toggle-track { background: var(--green); }
+.toggle-sw input:checked + .toggle-track::before { transform: translateX(16px); }
+
+/* -----------------------------------------------------------
+   VALIDEZ DE COTIZACION
+----------------------------------------------------------- */
+.validity-row {
+  display:   flex;
+  gap:       6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.val-pill {
+  padding:        5px 10px;
+  border:         1px solid var(--border);
+  font-size:      9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor:         pointer;
+  color:          var(--muted);
+  background:     var(--surface);
+  transition:     background var(--t-fast),
+                  border-color var(--t-fast),
+                  color var(--t-fast);
+  min-height:     32px;
+}
+
+.val-pill.sel {
+  background:   var(--ink);
+  border-color: var(--ink);
+  color:        #f2ede4;
+}
+
+/* -----------------------------------------------------------
+   MODAL DE DETALLE
+----------------------------------------------------------- */
+.modal-overlay {
+  position:        fixed;
+  inset:           0;
+  background:      rgba(0, 0, 0, 0.6);
+  z-index:         500;
+  display:         none;
+  align-items:     flex-end;
+  justify-content: center;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal-sheet {
+  width:      100%;
+  max-width:  520px;
+  background: var(--bg);
+  border-top: 3px solid var(--accent);
+  max-height: 90dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation:  sheetUp var(--t-mid) ease;
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-header {
+  background:      var(--ink);
+  padding:         14px 16px;
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  position:        sticky;
+  top:             0;
+}
+
+.modal-title {
+  font-family:    var(--font-display);
+  font-size:      18px;
+  letter-spacing: 2px;
+  color:          #f2ede4;
+}
+
+.modal-close {
+  background:      transparent;
+  border:          1px solid #444;
+  color:           #888;
+  font-size:       16px;
+  width:           36px;
+  height:          36px;
+  cursor:          pointer;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  transition:      background var(--t-fast),
+                   color var(--t-fast);
+}
+
+.modal-close:active {
+  background:   var(--accent);
+  color:        #fff;
+  border-color: var(--accent);
+}
+
+.modal-body { padding: 16px; }
+
+/* -----------------------------------------------------------
+   DIALOGO DE CONFIRMACION
+----------------------------------------------------------- */
+.confirm-overlay {
+  position:        fixed;
+  inset:           0;
+  background:      rgba(0, 0, 0, 0.7);
+  z-index:         600;
+  display:         none;
+  align-items:     center;
+  justify-content: center;
+  padding:         16px;
+}
+
+.confirm-overlay.open { display: flex; }
+
+.confirm-box {
+  background: var(--surface);
+  border:     2px solid var(--ink);
+  padding:    24px 20px;
+  width:      100%;
+  max-width:  320px;
+  text-align: center;
+  animation:  sheetUp 0.2s ease;
+}
+
+.confirm-title {
+  font-family:    var(--font-display);
+  font-size:      22px;
+  letter-spacing: 2px;
+  margin-bottom:  8px;
+}
+
+.confirm-desc {
+  font-size:     11px;
+  color:         var(--muted);
+  margin-bottom: 20px;
+  line-height:   1.5;
+}
+
+.confirm-btns {
+  display: flex;
+  gap:     8px;
+}
+
+.confirm-btns .btn-secondary,
+.confirm-btns .btn-primary {
+  flex:       1;
+  font-size:  13px;
+  padding:    10px;
+}
+
+/* -----------------------------------------------------------
+   ESTADO VACIO
+----------------------------------------------------------- */
+.empty-state {
+  text-align: center;
+  padding:    40px 20px;
+}
+
+.empty-text {
+  font-size:      9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color:          var(--muted);
+}
+
+/* -----------------------------------------------------------
+   ANIMACIONES DE ENTRADA
+----------------------------------------------------------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up { animation: fadeUp var(--t-mid) ease both; }

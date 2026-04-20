@@ -1,0 +1,525 @@
+/* =============================================================
+   pages.css
+   Estilos especificos de cada pagina:
+   Historial / Dashboard, Cotizacion, Detalle de trabajo
+============================================================= */
+
+/* -----------------------------------------------------------
+   HISTORIAL — ESTADISTICAS
+----------------------------------------------------------- */
+.stats-grid {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   8px;
+  margin-bottom:         12px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border:     1px solid var(--border);
+  padding:    14px;
+  position:   relative;
+  overflow:   hidden;
+}
+
+/* Barra de color superior por tipo */
+.stat-card::before {
+  content:  '';
+  position: absolute;
+  top:      0;
+  left:     0;
+  right:    0;
+  height:   3px;
+}
+
+.stat-card--green::before  { background: var(--green); }
+.stat-card--yellow::before { background: var(--yellow); }
+.stat-card--blue::before   { background: var(--blue); }
+.stat-card--ink::before    { background: var(--ink); }
+
+.stat-label {
+  font-size:      8px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color:          var(--muted);
+  margin-bottom:  5px;
+}
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size:   clamp(22px, 6vw, 28px);
+  line-height: 1;
+  color:       var(--ink);
+}
+
+.stat-sub {
+  font-size:  9px;
+  color:      var(--muted);
+  margin-top: 2px;
+}
+
+/* -----------------------------------------------------------
+   HISTORIAL — ANALISIS NIVEL 2
+----------------------------------------------------------- */
+.analysis-group-label {
+  font-size:      9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom:  6px;
+  padding:        4px 0;
+  border-bottom:  1px dashed var(--border);
+}
+
+.analysis-group-label--up   { color: var(--green); }
+.analysis-group-label--down { color: var(--red); }
+
+.rank-item {
+  display:       flex;
+  align-items:   center;
+  gap:           10px;
+  padding:       8px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.rank-item:last-child { border-bottom: none; }
+
+.rank-num {
+  font-family: var(--font-display);
+  font-size:   20px;
+  color:       var(--border);
+  width:       20px;
+  flex-shrink: 0;
+}
+
+.rank-info {
+  flex:      1;
+  min-width: 0;
+}
+
+.rank-name {
+  font-size:     12px;
+  font-weight:   600;
+  white-space:   nowrap;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+}
+
+.rank-client {
+  font-size: 9px;
+  color:     var(--muted);
+}
+
+.rank-margen {
+  font-family:    var(--font-display);
+  font-size:      22px;
+  flex-shrink:    0;
+  letter-spacing: 1px;
+}
+
+.rank-margen.pos { color: var(--green); }
+.rank-margen.mid { color: var(--yellow); }
+.rank-margen.neg { color: var(--red); }
+
+/* -----------------------------------------------------------
+   HISTORIAL — FILTROS
+----------------------------------------------------------- */
+.filter-bar {
+  display:       flex;
+  gap:           8px;
+  margin-bottom: 12px;
+}
+
+.filter-input {
+  flex:          1;
+  background:    var(--surface);
+  border:        1px solid var(--border);
+  border-bottom: 2px solid var(--ink);
+  padding:       8px 10px;
+  font-family:   var(--font-mono);
+  font-size:     12px;
+  color:         var(--ink);
+  transition:    border-bottom-color var(--t-fast);
+}
+
+.filter-input:focus { border-bottom-color: var(--accent); }
+
+.filter-select {
+  background:    var(--surface);
+  border:        1px solid var(--border);
+  border-bottom: 2px solid var(--ink);
+  padding:       8px 10px;
+  font-family:   var(--font-mono);
+  font-size:     11px;
+  color:         var(--ink);
+  min-width:     100px;
+  cursor:        pointer;
+}
+
+/* -----------------------------------------------------------
+   HISTORIAL — TARJETAS DE TRABAJO
+----------------------------------------------------------- */
+.h-item {
+  background:    var(--surface);
+  border:        1px solid var(--border);
+  border-left:   4px solid var(--border);
+  padding:       12px 14px;
+  margin-bottom: 8px;
+  cursor:        pointer;
+  display:       block;
+  width:         100%;
+  text-align:    left;
+  transition:    border-left-color var(--t-fast),
+                 opacity var(--t-fast);
+}
+
+.h-item:active { opacity: 0.8; }
+
+.h-item.rentable { border-left-color: var(--green); }
+.h-item.warning  { border-left-color: var(--yellow); }
+.h-item.perdida  { border-left-color: var(--red); }
+
+.h-item-top {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     flex-start;
+  margin-bottom:   6px;
+}
+
+.h-vehiculo {
+  font-weight: 600;
+  font-size:   13px;
+  line-height: 1.2;
+  color:       var(--ink);
+}
+
+.h-meta {
+  font-size:  9px;
+  color:      var(--muted);
+  margin-top: 2px;
+}
+
+.h-margen-pill {
+  font-family:    var(--font-display);
+  font-size:      20px;
+  letter-spacing: 1px;
+  line-height:    1;
+  flex-shrink:    0;
+  margin-left:    8px;
+}
+
+.h-margen-pill.pos { color: var(--green); }
+.h-margen-pill.mid { color: var(--yellow); }
+.h-margen-pill.neg { color: var(--red); }
+
+.h-item-bottom {
+  display:         flex;
+  justify-content: space-between;
+  flex-wrap:       wrap;
+  gap:             4px;
+  font-size:       10px;
+  color:           var(--muted);
+}
+
+.h-item-bottom span {
+  color:       var(--ink);
+  font-weight: 500;
+}
+
+/* -----------------------------------------------------------
+   DETALLE DE TRABAJO (contenido del modal)
+----------------------------------------------------------- */
+.big-margen {
+  text-align:    center;
+  padding:       20px 16px;
+  margin-bottom: 12px;
+  border:        2px solid var(--border);
+}
+
+.big-margen.rentable { border-color: var(--green);  background: rgba(26, 107, 60, 0.05); }
+.big-margen.warning  { border-color: var(--yellow); background: rgba(201, 138, 16, 0.07); }
+.big-margen.perdida  { border-color: var(--red);    background: rgba(193, 68, 14, 0.05); }
+
+.big-margen-num {
+  font-family:    var(--font-display);
+  font-size:      clamp(48px, 15vw, 64px);
+  line-height:    1;
+  letter-spacing: 2px;
+}
+
+.rentable .big-margen-num { color: var(--green); }
+.warning  .big-margen-num { color: var(--yellow); }
+.perdida  .big-margen-num { color: var(--red); }
+
+.big-margen-label {
+  font-size:      9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color:          var(--muted);
+  margin-top:     2px;
+}
+
+.big-margen-status {
+  font-family:    var(--font-display);
+  font-size:      14px;
+  letter-spacing: 2px;
+  margin-top:     6px;
+}
+
+.rentable .big-margen-status { color: var(--green); }
+.warning  .big-margen-status { color: var(--yellow); }
+.perdida  .big-margen-status { color: var(--red); }
+
+.detail-row {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  padding:         9px 0;
+  border-bottom:   1px dashed var(--border);
+  font-size:       12px;
+  gap:             8px;
+}
+
+.detail-row:last-child { border-bottom: none; }
+
+.dr-label {
+  font-size:      9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color:          var(--muted);
+  flex-shrink:    0;
+}
+
+.dr-value { font-weight: 600; }
+
+/* -----------------------------------------------------------
+   PREVIEW DE COTIZACION
+----------------------------------------------------------- */
+.preview-label {
+  font-size:      8px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color:          var(--muted);
+  margin-bottom:  8px;
+}
+
+.cot-preview {
+  background: var(--surface);
+  border:     2px solid var(--ink);
+  overflow:   hidden;
+  margin-bottom: 12px;
+}
+
+.cot-header-bar {
+  background: var(--ink);
+  padding:    14px 16px;
+}
+
+.cot-brand-big {
+  font-family:    var(--font-display);
+  font-size:      20px;
+  letter-spacing: 3px;
+  color:          #f2ede4;
+}
+
+.cot-brand-big span { color: var(--accent); }
+
+.cot-num-line {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  margin-top:      8px;
+}
+
+.cot-num-badge {
+  font-family:    var(--font-display);
+  font-size:      16px;
+  color:          var(--accent);
+  letter-spacing: 2px;
+}
+
+.cot-date-small { font-size: 9px; color: #777; }
+
+.cot-body-pad { padding: 14px 16px; }
+
+.cot-client-info {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   12px;
+  margin-bottom:         12px;
+  padding-bottom:        12px;
+  border-bottom:         1px solid var(--border);
+}
+
+.cot-ci-label {
+  font-size:      8px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color:          var(--muted);
+  margin-bottom:  3px;
+}
+
+.cot-ci-val {
+  font-size:   12px;
+  font-weight: 500;
+  color:       var(--ink);
+}
+
+.cot-ci-sub {
+  font-size: 9px;
+  color:     var(--muted);
+}
+
+/* Tabla de partidas en la preview */
+.cot-table {
+  width:           100%;
+  border-collapse: collapse;
+  font-size:       11px;
+  margin-bottom:   12px;
+}
+
+.cot-table th {
+  background:     var(--surface2);
+  font-size:      8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color:          var(--muted);
+  padding:        6px 8px;
+  text-align:     left;
+  border-bottom:  1px solid var(--border);
+}
+
+.cot-table th:not(:first-child) { text-align: right; }
+
+.cot-table td {
+  padding:       7px 8px;
+  border-bottom: 1px dashed var(--border);
+  vertical-align: top;
+}
+
+.cot-table td:not(:first-child) { text-align: right; }
+.cot-table tr:last-child td { border-bottom: none; }
+
+/* Totales */
+.cot-totals {
+  border-top:  2px solid var(--ink);
+  padding-top: 10px;
+}
+
+.cot-total-row {
+  display:         flex;
+  justify-content: space-between;
+  padding:         4px 0;
+  font-size:       11px;
+}
+
+.cot-tl {
+  font-size:      9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color:          var(--muted);
+}
+
+.cot-tv { font-weight: 600; }
+
+.cot-total-grand {
+  border-top:  1px solid var(--border);
+  margin-top:  6px;
+  padding-top: 8px;
+  font-size:   14px;
+}
+
+.cot-total-grand .cot-tv {
+  color:     var(--accent);
+  font-size: 18px;
+}
+
+/* Info adicional */
+.cot-tiempo {
+  font-size:  9px;
+  color:      var(--muted);
+  margin-top: 8px;
+}
+
+.cot-notas-wrap {
+  background:   var(--surface2);
+  border-left:  3px solid var(--accent);
+  padding:      8px 10px;
+  margin-top:   10px;
+  font-size:    10px;
+  color:        var(--muted);
+}
+
+.cot-notas-title {
+  font-size:      8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color:          var(--ink);
+  margin-bottom:  4px;
+}
+
+.cot-validez {
+  font-size:  9px;
+  color:      var(--muted);
+  margin-top: 8px;
+}
+
+.cot-footer-bar {
+  background:      var(--surface2);
+  border-top:      1px solid var(--border);
+  padding:         8px 16px;
+  display:         flex;
+  justify-content: space-between;
+  font-size:       9px;
+  color:           var(--muted);
+  text-transform:  uppercase;
+  letter-spacing:  1px;
+}
+
+/* Partidas en el formulario */
+.partida-headers {
+  display:               grid;
+  grid-template-columns: 1fr 60px 75px 24px;
+  gap:                   6px;
+  padding:               4px 0 8px;
+  border-bottom:         1px solid var(--ink);
+  font-size:             8px;
+  text-transform:        uppercase;
+  letter-spacing:        1px;
+  color:                 var(--muted);
+  margin-bottom:         4px;
+}
+
+.partida-row {
+  display:               grid;
+  grid-template-columns: 1fr 60px 75px 24px;
+  gap:                   6px;
+  align-items:           center;
+  padding:               6px 0;
+  border-bottom:         1px dashed var(--border);
+}
+
+.partida-row:last-child { border-bottom: none; }
+
+/* -----------------------------------------------------------
+   IMPRESION — solo muestra la cotizacion
+----------------------------------------------------------- */
+@media print {
+  .app-header,
+  .bottom-nav,
+  .page:not(#page-cotizacion),
+  .card:not(.cot-preview),
+  .btn-row,
+  .preview-label,
+  .modal-overlay,
+  .confirm-overlay { display: none !important; }
+
+  body { background: white; }
+
+  .cot-preview {
+    border:     none;
+    box-shadow: none;
+    max-width:  100%;
+  }
+
+  .scroll-area { padding-bottom: 0; overflow: visible; }
+}

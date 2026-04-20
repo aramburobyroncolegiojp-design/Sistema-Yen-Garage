@@ -1,0 +1,91 @@
+/* =============================================================
+   reset.css
+   Variables globales, reset y tipografia base
+============================================================= */
+
+:root {
+  /* Colores */
+  --bg:       #f2ede4;
+  --surface:  #ffffff;
+  --surface2: #e8e2d8;
+  --border:   #cec9bf;
+  --ink:      #1a1a1a;
+  --muted:    #7a7870;
+  --accent:   #c1440e;
+  --green:    #1a6b3c;
+  --yellow:   #c98a10;
+  --blue:     #1a3a6b;
+  --red:      #c1440e;
+
+  /* Dimensiones de la shell */
+  --nav-h:    64px;
+  --header-h: 56px;
+
+  /* Tipografia */
+  --font-mono:    'IBM Plex Mono', monospace;
+  --font-display: 'Bebas Neue', cursive;
+
+  /* Radios — mantenemos angulos rectos por diseno industrial */
+  --radius: 0;
+
+  /* Transiciones */
+  --t-fast: 0.15s;
+  --t-mid:  0.3s;
+}
+
+/* Reset universal */
+*,
+*::before,
+*::after {
+  margin:     0;
+  padding:    0;
+  box-sizing: border-box;
+}
+
+html {
+  width:      100%;
+  max-width:  100%;
+  overflow-x: hidden;
+  /* Scroll suavizado en iOS */
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  width:                    100%;
+  max-width:                100%;
+  overflow-x:               hidden;
+  background:               var(--bg);
+  color:                    var(--ink);
+  font-family:              var(--font-mono);
+  font-size:                14px;
+  line-height:              1.5;
+  -webkit-font-smoothing:   antialiased;
+  -moz-osx-font-smoothing:  grayscale;
+  /* Evita zoom en inputs en iOS */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Elimina estilos nativos de botones y selects */
+button,
+select,
+input,
+textarea {
+  font-family: inherit;
+  border-radius: var(--radius);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Elimina outline nativo — lo reemplazamos con border-bottom */
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+  outline: none;
+}
+
+/* Imagenes responsivas por defecto */
+img {
+  max-width: 100%;
+  display: block;
+}

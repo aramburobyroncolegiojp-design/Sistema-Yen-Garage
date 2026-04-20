@@ -1,0 +1,215 @@
+/* =============================================================
+   responsive.css
+   Breakpoints para tablet (600px+) y desktop (900px+)
+   El sistema es mobile-first: estos estilos AMPLIAN el base
+============================================================= */
+
+/* -----------------------------------------------------------
+   TABLET — 600px+
+----------------------------------------------------------- */
+@media (min-width: 600px) {
+
+  /* Shell mas ancha */
+  .app {
+    max-width:  600px;
+    min-height: 100vh;
+  }
+
+  .bottom-nav { max-width: 600px; }
+  .modal-sheet { max-width: 600px; }
+
+  /* Grillas de 3 columnas en stats */
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Precio mas grande */
+  .precio-value { font-size: 56px; }
+
+  /* Cards con padding mayor */
+  .card { padding: 20px; }
+
+  /* Formulario en 3 columnas donde tiene sentido */
+  .grid-3-tablet {
+    display:               grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap:                   10px;
+  }
+
+  /* Nav icons un poco mas grandes */
+  .nav-icon { font-size: 13px; }
+  .nav-label { font-size: 11px; }
+
+  /* Margen del contenedor de pagina */
+  .page { padding: 20px; }
+}
+
+/* -----------------------------------------------------------
+   DESKTOP — 900px+
+   En desktop mostramos layout de dos columnas donde aplica
+----------------------------------------------------------- */
+@media (min-width: 900px) {
+
+  /* El fondo del body se diferencia del app */
+  body { background: #e4ddd4; }
+
+  /* Shell como tarjeta centrada */
+  .app {
+    max-width:     760px;
+    margin:        24px auto;
+    min-height:    calc(100vh - 48px);
+    box-shadow:    0 0 0 1px var(--border),
+                   0 8px 32px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Nav permanece centrada con la shell */
+  .bottom-nav { max-width: 760px; }
+  .modal-sheet { max-width: 760px; }
+
+  /* Padding generoso */
+  .page { padding: 28px; }
+  .card { padding: 24px; margin-bottom: 16px; }
+
+  /* REGISTRO: layout de dos columnas en desktop */
+  /* Columna izquierda: formularios. Derecha: resultados sticky */
+  #page-registro {
+    display:               grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap:                   20px;
+    align-items:           start;
+  }
+
+  /* Los cards de formulario van a la columna izquierda */
+  #page-registro .card:not(.results-side) {
+    /* ya estan en el flujo normal, columna 1 por defecto */
+  }
+
+  /* Columna derecha sticky: precio, desglose, veredicto, botones */
+  .results-side {
+    grid-column: 2;
+    position:    sticky;
+    top:         calc(var(--header-h) + 16px);
+  }
+
+  /* El precio sugerido ocupa solo la columna derecha */
+  .precio-box { grid-column: unset; }
+
+  /* Ocultar el scroll en desktop — el contenido cabe mejor */
+  .scroll-area { overflow-y: auto; }
+
+  /* Stats en 4 columnas */
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+
+  /* Precio mas grande en desktop */
+  .precio-value { font-size: 60px; }
+
+  /* Titulo de marca mas grande */
+  .brand { font-size: 26px; }
+  .header-badge { font-size: 12px; }
+
+  /* Modal mas ancha y centrada (no desde abajo) */
+  .modal-overlay { align-items: center; }
+
+  .modal-sheet {
+    max-height: 85vh;
+    border-top: none;
+    border:     3px solid var(--accent);
+    animation:  fadeUp var(--t-mid) ease;
+  }
+
+  /* Seccion de titulo mas grande */
+  .section-title { font-size: 18px; }
+
+  /* Veredicto */
+  .v-title { font-size: 32px; }
+
+  /* Tabla de costos con mas espacio */
+  .cost-col-headers,
+  .cost-row {
+    grid-template-columns: 1fr 100px 80px 28px;
+  }
+
+  /* Partidas de cotizacion */
+  .partida-headers,
+  .partida-row {
+    grid-template-columns: 1fr 70px 90px 28px;
+  }
+
+  /* Nav en desktop puede quedar en la parte inferior igual */
+  .nav-label { font-size: 12px; letter-spacing: 2.5px; }
+
+  /* Tipo de trabajo como fila completa en desktop */
+  .field-full { grid-column: 1 / -1; }
+}
+
+/* -----------------------------------------------------------
+   PANTALLAS MUY PEQUENAS — 360px o menos
+   Ajustes de compresion para no romper el layout
+----------------------------------------------------------- */
+@media (max-width: 360px) {
+
+  body    { font-size: 13px; }
+  .card   { padding: 12px; }
+  .page   { padding: 12px; }
+
+  /* Columnas de costo mas comprimidas */
+  .cost-col-headers,
+  .cost-row {
+    grid-template-columns: 1fr 70px 60px 22px;
+    gap:                   4px;
+  }
+
+  .cost-input { padding: 4px 5px; font-size: 10px; }
+  .cost-name  { font-size: 10px; }
+
+  /* Precio sugerido mas compacto */
+  .precio-value { font-size: 36px; }
+
+  /* Partidas de cotizacion */
+  .partida-headers,
+  .partida-row {
+    grid-template-columns: 1fr 50px 65px 22px;
+    gap:                   4px;
+  }
+
+  /* Stats en 2 col */
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Grilla 2 col se vuelve 1 col */
+  .grid-2 { grid-template-columns: 1fr; }
+
+  /* Botones de validez se apilan */
+  .validity-row { flex-wrap: wrap; }
+  .val-pill     { flex: 1; min-width: calc(50% - 3px); }
+}
+
+/* -----------------------------------------------------------
+   PREFERENCIA DE MOVIMIENTO REDUCIDO
+   Respeto a usuarios con sensibilidad al movimiento
+----------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:   0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration:  0.01ms !important;
+  }
+}
+
+/* -----------------------------------------------------------
+   MODO OSCURO DEL SISTEMA (respeta preferencia del usuario)
+   Comentado por defecto — descomenta si quieres activarlo
+----------------------------------------------------------- */
+/*
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:      #1a1816;
+    --surface: #252220;
+    --surface2:#2e2b27;
+    --border:  #3a3830;
+    --ink:     #f0ebe0;
+    --muted:   #88847c;
+  }
+}
+*/
